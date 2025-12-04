@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card - Animated Background</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* [START: Global Reset and Variables - From Animation CSS] */
+        *,
+        *::after,
+        *::before {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        } 
+
+        :root {
+            --dark-color: #000; /* Animation dark background */
+        }
+        /* [END: Global Reset and Variables] */
+
+        /* [START: Profile Card & Animation Body Setup] */
+        body {
+            /* Profile Card Centering */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #fff;
+            
+            /* Combined styles */
+            background-color: var(--dark-color); /* Animation's dark background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            perspective: 1000px; /* Crucial for 3D flower animation */
+        }
+        
+        /* [START: Flower Animation CSS - Main Components] */
+        .night {
+            position: fixed;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            filter: blur(0.1vmin);
+            /* Background gradients for the night sky effect */
+            background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), repeating-linear-gradient(220deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(189deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(148deg, black 0px, black 19px, transparent 19px, transparent 22px), linear-gradient(90deg, #00fffa, #f0f0f0);
+            z-index: -10; /* Ensure it is behind everything */
+        }
+
+        .flowers {
+            position: absolute; 
+            bottom: 0;
+            left: 50%;
+            transform: scale(0.9) translateX(-50%);
+            z-index: -5; 
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 10vmin;
+            transform-origin: bottom center;
+            z-index: 10;
+            --fl-speed: 0.8s;
+        }
+        
+        .flower__leafs {
+            position: relative;
+            animation: blooming-flower 2s backwards;
+        }
+
+        .flower__leaf {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 8vmin;
+            height: 11vmin;
+            border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+            background-color: #a7ffee;
+            background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+            transform-origin: bottom center;
+            opacity: 0.9;
+            box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+        }
+
+        .flower__line {
+            height: 55vmin;
+            width: 1.5vmin;
+            background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)), linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
+            box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+            animation: grow-flower-tree 4s backwards;
+        }
+        
+        .flower--1 { animation: moving-flower-1 4s linear infinite; }
+        .flower--1 .flower__line { height: 70vmin; animation-delay: 0.3s; }
+
+        @keyframes moving-flower-1 {
+            0%, 100% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+        }
+        @keyframes grow-flower-tree {
+            0% { height: 0; border-radius: 1vmin; }
+        }
+        @keyframes blooming-flower {
+            0% { transform: scale(0); }
+        }
+        /* [END: Flower Animation CSS - Detailed Styles] */
+
+        /* [START: Profile Card CSS - Existing Styles] */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), 
+                        0 0 20px rgba(120, 110, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            width: 380px;
+            text-align: center;
+            position: relative;
+            z-index: 100; 
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 10px 0 5px;
+            font-weight: 600;
+        }
+        
+        .desc {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            font-family: 'Consolas', monospace; 
+            font-size: 14px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff99e6; 
+            margin: 25px 0 10px;
+            font-weight: bold;
+            border-bottom: 2px dashed rgba(255, 153, 230, 0.3); 
+            padding-bottom: 5px;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .discord { color: #5865F2; }
+        .insta { color: #E1306C; }
+        .whatsapp { color: #25D366; }
+        .youtube { color: #FF0000; }
+        .spotify { color: #1DB954; } 
+        .game-icon { color: #FFD700; }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #6c7093;
+            background: rgba(0,0,0,0.2);
+            padding: 8px;
+            border-radius: 8px;
+            display: inline-flex; 
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Custom Modal Style --- */
+        #game-modal {
+            position: absolute;
+            top: 20px; 
+            right: -100px; 
+            width: 200px;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+            z-index: 10;
+            
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 10px #af40ff, 0 0 25px #5b42f3;
+            
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, right 0.3s ease, visibility 0.3s;
+        }
+        
+        #game-modal.active {
+            opacity: 1;
+            visibility: visible;
+            right: 40px; 
+        }
+
+        #game-modal h3 {
+            font-size: 14px;
+            color: #ff99e6;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        #game-modal p {
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+
+        #modal-game-name, #modal-game-uid {
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .modal-close-btn {
+            background-color: #5b42f3;
+            color: white;
+            padding: 6px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .modal-close-btn:hover {
+            background-color: #4a34d2;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        /* [END: Profile Card CSS] */
+
+
+        /* [START: Cat Loader Styles - Merged from cat-loader.css] */
+        #cat-loader-screen {
+          position: fixed;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+          background: #2c4763; /* Cat Loader Background Color */
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          /* Add transition for smooth fade-out */
+          transition: opacity 0.5s ease-out; 
+        }
+        
+        #cat-loader-screen .loading-text {
+            position: relative; 
+            color: white;
+            font-size: 1.9rem;
+            margin-bottom: 20px; 
+            top: 0;
+            left: 0;
+            transform: none;
+        }
+
+        .cat {
+          margin: auto;
+          position: relative;
+          width: 16em;
+          height: 16em;
+        }
+
+        .cat__segment {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 3em;
+          height: 2em;
+          transform: translate(-50%, -50%);
+        }
+
+        .cat__segment:before {
+          animation: loop 2s cubic-bezier(0.6, 0, 0.4, 1) infinite running;
+          background: linear-gradient(90deg,
+              white 20%,
+              #e6e6e6 20% 80%,
+              white 80%);
+          border-radius: 0.25em;
+          content: "";
+          display: block;
+          will-change: transform;
+          width: 100%;
+          height: 100%;
+        }
+
+        .cat__segment:first-of-type {
+          width: 4em;
+          height: 4em;
+          z-index: 1;
+        }
+
+        .cat__segment:first-of-type:before {
+          background: radial-gradient(0.25em 0.25em at 1.25em 1.6em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(0.75em 0.75em at 1.25em 1.75em, #1a1a1a 48%, rgba(26, 26, 26, 0) 50%), radial-gradient(0.25em 0.25em at 2.75em 1.6em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(0.75em 0.75em at 2.75em 1.75em, #1a1a1a 48%, rgba(26, 26, 26, 0) 50%), radial-gradient(0.9em 0.8em at 1.5em 2.65em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(0.9em 0.8em at 2.5em 2.65em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(1em 0.8em at 1.6em 2.75em, #cccccc 48%, rgba(204, 204, 204, 0) 50%), radial-gradient(1em 0.8em at 2.4em 2.75em, #cccccc 48%, rgba(204, 204, 204, 0) 50%), radial-gradient(0.75em 0.75em at 50% 2.5em, #e69999 48%, rgba(230, 153, 153, 0) 50%), radial-gradient(4em 3em at 50% 2em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(4em 3em at 50% 2.2em, #cccccc 48%, rgba(204, 204, 204, 0) 50%), radial-gradient(1em 3em at 0.75em 1.5em, #e69999 39%, white 40% 49%, rgba(255, 255, 255, 0) 50%), radial-gradient(1em 3em at 3.25em 1.5em, #e69999 39%, white 40% 49%, rgba(255, 255, 255, 0) 50%), radial-gradient(1em 2em at 0.5em 2.8em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(1em 2em at 0.5em 3em, #cccccc 48%, rgba(204, 204, 204, 0) 50%), radial-gradient(1em 2em at 3.5em 2.8em, white 48%, rgba(255, 255, 255, 0) 50%), radial-gradient(1em 2em at 3.5em 3em, #cccccc 48%, rgba(204, 204, 204, 0) 50%);
+          background-repeat: no-repeat;
+        }
+
+        .cat__segment:last-of-type {
+          width: 3em;
+          height: 4em;
+        }
+
+        .cat__segment:last-of-type:before {
+          background: linear-gradient(90deg, white 20%, #e6e6e6 20% 80%, white 80%) 0 1.5em/3em 0.5em, radial-gradient(3em 2em at top center, #e6e6e6 30%, white 31% 48%, rgba(255, 255, 255, 0) 50%) 0 2em/3em 2em, radial-gradient(1em 4em at 0.5em 0, white 48%, rgba(255, 255, 255, 0) 50%) 0 2em/3em 2em, radial-gradient(1em 4em at 2.5em 0, white 48%, rgba(255, 255, 255, 0) 50%) 0 2em/3em 2em;
+          background-repeat: no-repeat;
+        }
+
+        .cat__segment:nth-of-type(1) { transform: translate(-50%, -50%) rotate(-20deg); }
+        .cat__segment:nth-of-type(1):before { animation-delay: 0s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(2) { transform: translate(-50%, -50%) rotate(-18.6666666667deg); }
+        .cat__segment:nth-of-type(2):before { animation-delay: 0.02s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(3) { transform: translate(-50%, -50%) rotate(-17.3333333333deg); }
+        .cat__segment:nth-of-type(3):before { animation-delay: 0.04s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(4) { transform: translate(-50%, -50%) rotate(-16deg); }
+        .cat__segment:nth-of-type(4):before { animation-delay: 0.06s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(5) { transform: translate(-50%, -50%) rotate(-14.6666666667deg); }
+        .cat__segment:nth-of-type(5):before { animation-delay: 0.08s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(6) { transform: translate(-50%, -50%) rotate(-13.3333333333deg); }
+        .cat__segment:nth-of-type(6):before { animation-delay: 0.1s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(7) { transform: translate(-50%, -50%) rotate(-12deg); }
+        .cat__segment:nth-of-type(7):before { animation-delay: 0.12s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(8) { transform: translate(-50%, -50%) rotate(-10.6666666667deg); }
+        .cat__segment:nth-of-type(8):before { animation-delay: 0.14s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(9) { transform: translate(-50%, -50%) rotate(-9.3333333333deg); }
+        .cat__segment:nth-of-type(9):before { animation-delay: 0.16s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(10) { transform: translate(-50%, -50%) rotate(-8deg); }
+        .cat__segment:nth-of-type(10):before { animation-delay: 0.18s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(11) { transform: translate(-50%, -50%) rotate(-6.6666666667deg); }
+        .cat__segment:nth-of-type(11):before { animation-delay: 0.2s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(12) { transform: translate(-50%, -50%) rotate(-5.3333333333deg); }
+        .cat__segment:nth-of-type(12):before { animation-delay: 0.22s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(13) { transform: translate(-50%, -50%) rotate(-4deg); }
+        .cat__segment:nth-of-type(13):before { animation-delay: 0.24s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(14) { transform: translate(-50%, -50%) rotate(-2.6666666667deg); }
+        .cat__segment:nth-of-type(14):before { animation-delay: 0.26s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(15) { transform: translate(-50%, -50%) rotate(-1.3333333333deg); }
+        .cat__segment:nth-of-type(15):before { animation-delay: 0.28s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(16) { transform: translate(-50%, -50%) rotate(0deg); }
+        .cat__segment:nth-of-type(16):before { animation-delay: 0.3s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(17) { transform: translate(-50%, -50%) rotate(1.3333333333deg); }
+        .cat__segment:nth-of-type(17):before { animation-delay: 0.32s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(18) { transform: translate(-50%, -50%) rotate(2.6666666667deg); }
+        .cat__segment:nth-of-type(18):before { animation-delay: 0.34s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(19) { transform: translate(-50%, -50%) rotate(4deg); }
+        .cat__segment:nth-of-type(19):before { animation-delay: 0.36s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(20) { transform: translate(-50%, -50%) rotate(5.3333333333deg); }
+        .cat__segment:nth-of-type(20):before { animation-delay: 0.38s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(21) { transform: translate(-50%, -50%) rotate(6.6666666667deg); }
+        .cat__segment:nth-of-type(21):before { animation-delay: 0.4s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(22) { transform: translate(-50%, -50%) rotate(8deg); }
+        .cat__segment:nth-of-type(22):before { animation-delay: 0.42s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(23) { transform: translate(-50%, -50%) rotate(9.3333333333deg); }
+        .cat__segment:nth-of-type(23):before { animation-delay: 0.44s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(24) { transform: translate(-50%, -50%) rotate(10.6666666667deg); }
+        .cat__segment:nth-of-type(24):before { animation-delay: 0.46s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(25) { transform: translate(-50%, -50%) rotate(12deg); }
+        .cat__segment:nth-of-type(25):before { animation-delay: 0.48s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(26) { transform: translate(-50%, -50%) rotate(13.3333333333deg); }
+        .cat__segment:nth-of-type(26):before { animation-delay: 0.5s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(27) { transform: translate(-50%, -50%) rotate(14.6666666667deg); }
+        .cat__segment:nth-of-type(27):before { animation-delay: 0.52s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(28) { transform: translate(-50%, -50%) rotate(16deg); }
+        .cat__segment:nth-of-type(28):before { animation-delay: 0.54s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(29) { transform: translate(-50%, -50%) rotate(17.3333333333deg); }
+        .cat__segment:nth-of-type(29):before { animation-delay: 0.56s; transform: translateX(6em); }
+        .cat__segment:nth-of-type(30) { transform: translate(-50%, -50%) rotate(18.6666666667deg); }
+        .cat__segment:nth-of-type(30):before { animation-delay: 0.58s; transform: translateX(6em); }
+
+        @keyframes loop {
+          from {
+            transform: rotate(0) translateX(6em);
+          }
+
+          to {
+            transform: rotate(-1turn) translateX(6em);
+          }
+        }
+        /* [END: Cat Loader Styles] */
+    </style>
+</head>
+<body class="not-loaded">
+    
+    <div id="cat-loader-screen">
+      <p class="loading-text">Loading</p>
+      <div class="cat">
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+        <div class="cat__segment"></div>
+      </div>
+    </div>
+    <div class="night"></div>
+    <div class="flowers">
+        <div class="flower flower--1">
+            <div class="flower__leafs flower__leafs--1">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+                <div class="flower__line__leaf flower__line__leaf--5"></div>
+                <div class="flower__line__leaf flower__line__leaf--6"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--2">
+            <div class="flower__leafs flower__leafs--2">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--3">
+            <div class="flower__leafs flower__leafs--3">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:1.2s">
+            <div class="flower__g-long">
+                <div class="flower__g-long__top"></div>
+                <div class="flower__g-long__bottom"></div>
+            </div>
+        </div>
+
+        <div class="growing-grass">
+            <div class="flower__grass flower__grass--1">
+                <div class="flower__grass--top"></div>
+                <div class="flower__grass--bottom"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                <div class="flower__grass__overlay"></div>
+            </div>
+        </div>
+
+        <div class="growing-grass">
+            <div class="flower__grass flower__grass--2">
+                <div class="flower__grass--top"></div>
+                <div class="flower__grass--bottom"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                <div class="flower__grass__overlay"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.4s">
+            <div class="flower__g-right flower__g-right--1">
+                <div class="leaf"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.8s">
+            <div class="flower__g-right flower__g-right--2">
+                <div class="leaf"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.8s">
+            <div class="flower__g-front">
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--0">
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--1">
+            <div class="grow-ans" style="--d:5s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.8s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--2">
+            <div class="grow-ans" style="--d:1.5s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:2.5s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.5s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--3">
+            <div class="grow-ans" style="--d:4.5s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--4">
+            <div class="grow-ans" style="--d:3.5s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:2.5s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--5">
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--6">
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.4s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.6s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.8s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--7">
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.5s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.8s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+    </div>
+    <div class="glass-card">
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyYjhldDhjdTU1MTc0bHNodjMycWZ0M2wxeGU5dWlpcno1cXczY3AzNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UYzNgRSTf9X1e/giphy.gif"Profile GIF" class="profile-img">
+
+        <h1>CHANDNI MOON</h1>
+
+        <p class="desc">
+          Queen of the Mohalla Bangladesh Discord server.<br>
+            I LOVE HRIDOY 💕.
+        </p>
+
+        <div class="section-title">Social Connect</div>
+        <div class="links-container">
+            <a href="https://discord.gg/jqXn2UUntM" target="_blank" class="btn"><i class="fab fa-discord discord"></i> Discord</a>
+            <a href="https://www.instagram.com/moon_hubbys7_29?igsh=MW5mZTZ5NDZxejk3cQ==" target="_blank" class="btn"><i class="fab fa-instagram insta"></i> Instagram</a>
+            <a href="blank" target="_blank" class="btn"><i class="fab fa-whatsapp whatsapp"></i> WhatsApp</a>
+            <a href="https://youtube.com/@mohollabd?si=J84MIX72TENbWQu-" target="_blank" class="btn"><i class="fab fa-youtube youtube"></i> YouTube</a>
+            <a href="https://open.spotify.com/user/312vvihpdesfmdspp5hf24hzf7em" target="_blank" class="btn"><i class="fab fa-spotify spotify"></i> Spotify</a> 
+        </div>
+
+        <div class="section-title">Games I Play</div>
+        <div class="links-container">
+            <a href="#" class="btn game-btn" data-game="PUBG Mobile" data-uid="5123456789"><i class="fas fa-crosshairs game-icon"></i> PUBG</a>
+            <a href="#" class="btn game-btn" data-game="Free Fire" data-uid="9876543210"><i class="fas fa-fire game-icon"></i> Free Fire</a>
+            <a href="#" class="btn game-btn" data-game="Call of Duty" data-uid="PlayerCOD123"><i class="fas fa-skull game-icon"></i> COD</a>
+            <a href="#" class="btn game-btn" data-game="Mobile Legends: BB" data-uid="4567890123"><i class="fas fa-dragon game-icon"></i> MLBB</a>
+            <a href="#" class="btn game-btn" data-game="Roblox" data-uid="jaber"><i class="fas fa-cube game-icon"></i> Roblox</a>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-code"></i> 
+            <code>Developer: HRIDOY HASAN</code>
+        </div>
+
+        <div id="game-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-medal"></i> GAME CARD</h3>
+                <i class="fas fa-times modal-close-btn" style="background:none; color:white; padding:0; margin:0;"></i>
+            </div>
+            
+            <p>
+                Game Name <span id="modal-game-name"></span><br>
+                Player ID: <span id="modal-game-uid"></span>
+            </p>
+            <button class="modal-close-btn">Close Button</button>
+        </div>
+    </div>
+    <script>
+        // [START: Profile Card JavaScript]
+        const modal = document.getElementById('game-modal');
+        const closeModalBtn = document.querySelector('#game-modal .modal-close-btn');
+        const closeIconBtn = document.querySelector('#game-modal .fa-times'); 
+        const gameNameSpan = document.getElementById('modal-game-name');
+        const gameUidSpan = document.getElementById('modal-game-uid');
+
+        document.querySelectorAll('.game-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                
+                const gameName = this.getAttribute('data-game');
+                const gameUID = this.getAttribute('data-uid');
+                
+                gameNameSpan.textContent = gameName;
+                gameUidSpan.textContent = gameUID;
+                
+                modal.classList.add('active');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        closeIconBtn.addEventListener('click', closeModal); 
+        // [END: Profile Card JavaScript]
+
+
+        // [START: Loader Integration Logic]
+        const catLoader = document.getElementById('cat-loader-screen');
+        const profileBody = document.body;
+        
+        // Total time for Cat Loader before it starts fading out.
+        // The cat animation is 2s. We use 3.5s to start fade-out for a total of 4s load time.
+        const loaderRunTime = 3500; 
+        const fadeOutTime = 500; 
+
+        // Function to start the Flower animation by removing the 'not-loaded' class
+        function startProfileAnimation() {
+            // A small delay to ensure the loader screen is fully removed before the body animation starts
+            setTimeout(() => {
+                profileBody.classList.remove("not-loaded");
+            }, 100); 
+        }
+
+        // Start the process when the window loads
+        window.addEventListener('load', () => {
+            // 1. Wait for the Cat Loader animation period (3.5 seconds)
+            setTimeout(() => {
+                catLoader.style.opacity = '0'; // Start fade-out (0.5s transition in CSS)
+                
+                // 2. Wait for the fade-out to complete (0.5 seconds)
+                setTimeout(() => {
+                    catLoader.style.display = 'none'; // Hide the loader screen completely
+                    startProfileAnimation(); // Start the main profile card/flower animation
+                }, fadeOutTime); 
+            }, loaderRunTime);
+        });
+        // [END: Loader Integration Logic]
+    </script>
+</body>
+</html>
